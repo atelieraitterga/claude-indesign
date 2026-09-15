@@ -1,0 +1,41 @@
+{
+  "name": "indesign-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets Claude work inside a running Adobe InDesign on macOS, always on a working copy",
+  "main": "src/server.js",
+  "bin": {
+    "indesign-mcp": "bin/indesign-mcp.js"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "node bin/indesign-mcp.js",
+    "pack": "npm ci --omit=dev && npx -y @anthropic-ai/mcpb@2.1.2 pack . dist/indesign.mcpb"
+  },
+  "keywords": [
+    "mcp",
+    "claude",
+    "indesign",
+    "extendscript",
+    "adobe"
+  ],
+  "author": "Stefan Kummerlöw (https://www.tadaptive.de)",
+  "license": "MIT",
+  "os": [
+    "darwin"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^4.4.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gummiz/claude-indesign.git"
+  },
+  "homepage": "https://github.com/gummiz/claude-indesign#readme",
+  "bugs": {
+    "url": "https://github.com/gummiz/claude-indesign/issues"
+  }
+}

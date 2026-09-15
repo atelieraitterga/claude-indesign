@@ -1,0 +1,53 @@
+{
+  "manifest_version": "0.3",
+  "name": "indesign-mcp",
+  "display_name": "InDesign",
+  "version": "0.1.0",
+  "description": "Let Claude work in Adobe InDesign. Your original stays untouched.",
+  "long_description": "Describe what you want, and Claude builds it in InDesign: frames, text, colours, whole pages. It always works on a copy of your file, so the original stays exactly as you left it. Each change is a single Cmd+Z away.",
+  "author": {
+    "name": "Stefan Kummerlöw",
+    "url": "https://www.tadaptive.de"
+  },
+  "homepage": "https://www.tadaptive.de/lab",
+  "license": "MIT",
+  "keywords": [
+    "indesign",
+    "adobe",
+    "design",
+    "layout",
+    "print"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "bin/indesign-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/indesign-mcp.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "ping",
+      "description": "Check that the bridge is reachable."
+    },
+    {
+      "name": "status",
+      "description": "List the running InDesign version and all open documents."
+    },
+    {
+      "name": "run_jsx",
+      "description": "Run ExtendScript in InDesign, on a --claude working copy."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}

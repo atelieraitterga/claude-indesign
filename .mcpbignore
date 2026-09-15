@@ -1,0 +1,8 @@
+/.git/
+/.gitignore
+/.mcpbignore
+/dist/
+/docs/
+*.mcpb
+*.log
+.DS_Store
