@@ -32,6 +32,8 @@ function asLiteral(value) {
  * @param {object} [options]
  * @param {string} [options.undoName]  Name des Undo-Schritts (ein ⌘Z = ein Aufruf).
  * @param {string|null} [options.document] Zieldokument. Fehlt es, wirft `doc()`.
+ * @param {boolean} [options.workingCopy] true schreibt in `<name>--claude.indd`
+ *   statt in das genannte Dokument.
  * @param {number} [options.timeoutMs] Abbruch clientseitig; InDesign läuft weiter.
  * @returns {Promise<{ok: true, result: unknown, document?: string, copiedFrom?: string}
  *   | {ok: false, error: object}>}
@@ -40,6 +42,7 @@ export async function runJsx(code, options = {}) {
   const {
     undoName = "Claude Code",
     document = null,
+    workingCopy = false,
     timeoutMs = (APPLE_EVENT_TIMEOUT_S + 30) * 1000,
   } = options;
 
@@ -47,7 +50,7 @@ export async function runJsx(code, options = {}) {
   const scriptPath = join(dir, "payload.jsx");
 
   try {
-    const { script, lineOffset } = buildScript(code, document);
+    const { script, lineOffset } = buildScript(code, document, workingCopy);
     await writeFile(scriptPath, script, "utf8");
 
     const applescript = [
