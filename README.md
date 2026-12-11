@@ -24,16 +24,16 @@ To check that it worked, open **Settings → Extensions** in Claude. "InDesign" 
 
 ## First steps
 
-1. Start InDesign and open a document. It has to be saved at least once.
+1. Start InDesign and open a document.
 2. Start a new chat in Claude and ask: *"Which documents are open in InDesign?"*
 3. The first time, macOS asks whether Claude may control InDesign. Click **OK**.
 4. Now ask for something real: *"Draw a red 50 × 50 mm square on page 1."*
 
-A new file appears next to your document, named like `flyer--claude.indd`, and opens in InDesign. That is where Claude works.
+The square appears in the document you named. Claude changes it in place and leaves saving to you.
 
 ## How your work stays safe
 
-**Your original is never changed.** Claude copies your document to `<name>--claude.indd` in the same folder and makes every change there. If that copy already exists, Claude keeps working in it and never overwrites it. Bringing results back into the original is up to you.
+**Claude works in the document you name.** It is changed in place and never saved for you, so nothing reaches disk until you press Cmd+S. Ask for a working copy instead — *"work on a copy"* — and Claude writes to `<name>--claude.indd` in the same folder, leaving the original untouched. That needs a document that has been saved once, so the copy has a place to go.
 
 **Every change can be undone.** Each request Claude carries out is a single step in InDesign's **Edit** menu, labelled "Claude: …". One Cmd+Z undoes exactly that step, so you can always tell whether the next undo hits your own work or Claude's.
 
@@ -63,7 +63,7 @@ A new file appears next to your document, named like `flyer--claude.indd`, and o
 
 ## Uninstall
 
-Claude → **Settings → Extensions → InDesign → Uninstall**. The `--claude` copies stay in your folders; delete them whenever you like.
+Claude → **Settings → Extensions → InDesign → Uninstall**. Any `--claude` copies stay in your folders; delete them whenever you like.
 
 ---
 
@@ -75,7 +75,7 @@ The extension is a small [MCP](https://modelcontextprotocol.io) server in Node.j
 | --------- | -------------------------------------------------------------------------------------------- |
 | `ping`    | Version and platform. Does not touch InDesign.                                               |
 | `status`  | All open documents: name, path, size in mm, bleed, working copy or not. Call it first.        |
-| `run_jsx` | Runs ExtendScript. Requires `document` and `undo_name`. Writes only to the `--claude` copy.   |
+| `run_jsx` | Runs ExtendScript. Requires `document` and `undo_name`. Writes to that document; `working_copy: true` redirects to the `--claude` copy. |
 
 ### Use with Claude Code
 
