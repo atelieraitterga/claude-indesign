@@ -31,14 +31,16 @@ function jsxString(value) {
  * @param {string} userCode
  * @param {string|null} [documentName]  Zieldokument. Fehlt es, wirft `doc()` —
  *   nur zielfreie Aufrufe wie `status` kommen ohne aus.
+ * @param {boolean} [workingCopy]  true leitet in eine Arbeitskopie um,
+ *   false schreibt in das genannte Dokument selbst.
  */
-export function buildScript(userCode, documentName = null) {
+export function buildScript(userCode, documentName = null, workingCopy = false) {
   const header = `${PRELUDE}
 
 var __idResult;
 try {
   __idInteraction.suppress();
-  ${documentName === null ? "" : `__idDoc.checkout(${jsxString(documentName)});`}
+  ${documentName === null ? "" : `__idDoc.checkout(${jsxString(documentName)}, ${workingCopy === true});`}
   __idUnits.pin();
   __idResult = __idOk((function () {
 `;
@@ -203,9 +205,12 @@ var __idInteraction = (function () {
 })();
 
 // ---- Dokument -------------------------------------------------------------
-// Der Schutz der Handarbeit liegt hier, nicht im Undo-Stack: geschrieben wird
-// ausschließlich in eine Arbeitskopie mit dem Suffix "--claude". Wird ein
-// Original genannt, ist das kein Fehler, sondern eine Umleitung.
+// Geschrieben wird in das Dokument, das beim Namen genannt wurde. Der Schutz
+// der Handarbeit liegt im Undo-Stack: ein Aufruf ist ein benannter Schritt,
+// ein ⌘Z nimmt ihn ganz zurueck.
+//
+// Wer die Arbeitskopie will, setzt workingCopy — dann wird ein genanntes
+// Original nach "<name>--claude.indd" umgeleitet.
 //
 // Das Ziel wird immer beim Namen genannt — app.activeDocument gibt es hier
 // nicht. Der Designer darf blättern, wechseln, ein zweites Dokument öffnen.
@@ -270,10 +275,14 @@ var __idDoc = (function () {
   }
 
   return {
-    checkout: function (name) {
+    checkout: function (name, workingCopy) {
       var d = resolve(name);
 
-      if (__idIsWorkingCopy(d.name)) { target = d; return d; }
+      if (!workingCopy || __idIsWorkingCopy(d.name)) {
+        target = d;
+        copiedFrom = null;
+        return d;
+      }
 
       var original = __idPath(d);
       if (original === null) {
@@ -314,7 +323,7 @@ var __idDoc = (function () {
   };
 })();
 
-/** Das Zieldokument — immer eine Arbeitskopie, nie das Original. */
+/** Das Zieldokument — das genannte, oder dessen Arbeitskopie. */
 function doc() {
   return __idDoc.get();
 }
