@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "indesign-mcp",
   "display_name": "InDesign",
-  "version": "0.1.0",
-  "description": "Let Claude work in Adobe InDesign. Your original stays untouched.",
-  "long_description": "Describe what you want, and Claude builds it in InDesign: frames, text, colours, whole pages. It always works on a copy of your file, so the original stays exactly as you left it. Each change is a single Cmd+Z away.",
+  "version": "0.2.0",
+  "description": "Let Claude work in Adobe InDesign, in the document you name.",
+  "long_description": "Describe what you want, and Claude builds it in InDesign: frames, text, colours, whole pages. It works in the document you name and leaves saving to you, so nothing reaches disk until you press Cmd+S. Each change is a single Cmd+Z away. Ask for a working copy instead and Claude writes to a copy beside your file.",
   "author": {
     "name": "Stefan Kummerlöw",
     "url": "https://www.tadaptive.de"

@@ -1,7 +1,7 @@
 {
   "name": "indesign-mcp",
-  "version": "0.1.0",
-  "description": "MCP server that lets Claude work inside a running Adobe InDesign on macOS, always on a working copy",
+  "version": "0.2.0",
+  "description": "MCP server that lets Claude work inside a running Adobe InDesign on macOS, in the document you name",
   "main": "src/server.js",
   "bin": {
     "indesign-mcp": "bin/indesign-mcp.js"
